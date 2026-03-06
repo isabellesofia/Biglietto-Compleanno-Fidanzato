@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Un piccolo test...</title>
+
+<style>
+body{
+font-family: Arial;
+background:#ffe6f0;
+text-align:center;
+padding-top:100px;
+}
+
+#container{
+max-width:600px;
+margin:auto;
+}
+
+button{
+padding:15px 25px;
+font-size:18px;
+margin:10px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+.true{
+background:#4CAF50;
+color:white;
+}
+
+.false{
+background:#f44336;
+color:white;
+}
+
+#retry{
+color:#d6336c;
+margin-top:10px;
+font-style:italic;
+}
+
+#final{
+display:none;
+}
+
+img{
+max-width:90%;
+border-radius:15px;
+margin-top:20px;
+}
+
+#message{
+font-size:30px;
+color:#c2185b;
+margin-top:20px;
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+
+<h2 id="question"></h2>
+
+<div id="buttons">
+<button class="true" onclick="next()">VERO</button>
+<button class="false" onclick="wrong()">FALSO</button>
+</div>
+
+<div id="retry"></div>
+
+<div id="final">
+
+<img src="foto.jpg">
+
+<br>
+
+<audio id="song" autoplay>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div id="message">
+Auguri Amore, ti sei DECISAMENTE meritato il regalo!
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let questions = [
+"A) questo è un giorno speciale, lo passerai con la persona più fantastica che conosci (la tua fidanzata).",
+"B) Sei felice di ricevere regali, ma ami ancora di più farli alla tua fidanzata!",
+"C) Ogni mattina il tuo primo pensiero è Isabelle."
+]
+
+let current = 0
+
+function showQuestion(){
+document.getElementById("question").innerText = questions[current]
+}
+
+function wrong(){
+document.getElementById("retry").innerText="ritenta, fai la scelta giusta ;)"
+}
+
+function next(){
+
+document.getElementById("retry").innerText=""
+
+current++
+
+if(current < questions.length){
+
+showQuestion()
+
+}else{
+
+document.getElementById("question").style.display="none"
+document.getElementById("buttons").style.display="none"
+
+document.getElementById("final").style.display="block"
+
+setTimeout(()=>{
+document.getElementById("message").style.display="block"
+},3000)
+
+}
+
+}
+
+showQuestion()
+
+</script>
+
+</body>
+</html>
