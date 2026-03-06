@@ -5,16 +5,19 @@
 <title>Un piccolo test...</title>
 
 <style>
+
 body{
-font-family: Arial;
+font-family:Arial;
 background:#ffe6f0;
 text-align:center;
 padding-top:100px;
+overflow:hidden;
 }
 
 #container{
 max-width:600px;
 margin:auto;
+position:relative;
 }
 
 button{
@@ -24,6 +27,7 @@ margin:10px;
 border:none;
 border-radius:10px;
 cursor:pointer;
+position:relative;
 }
 
 .true{
@@ -50,6 +54,14 @@ img{
 max-width:90%;
 border-radius:15px;
 margin-top:20px;
+opacity:0;
+transform:scale(0.8);
+transition:all 1.5s ease;
+}
+
+img.show{
+opacity:1;
+transform:scale(1);
 }
 
 #message{
@@ -58,31 +70,54 @@ color:#c2185b;
 margin-top:20px;
 display:none;
 }
+
+.heart{
+position:fixed;
+bottom:-50px;
+font-size:30px;
+animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
 </style>
 </head>
 
 <body>
+#intro{
+font-size:22px;
+color:#c2185b;
+margin-bottom:30px;
+font-weight:bold;
+}
 
 <div id="container">
+
+<div id="intro">
+Oggi è un giorno speciale, ma per renderlo ancora più speciale con un regalo, devi superare questo test:
+</div>
 
 <h2 id="question"></h2>
 
 <div id="buttons">
 <button class="true" onclick="next()">VERO</button>
-<button class="false" onclick="wrong()">FALSO</button>
+<button class="false" id="falseBtn">FALSO</button>
 </div>
 
 <div id="retry"></div>
 
 <div id="final">
 
-<img src="foto.jpg">
-
-<br>
-
-<audio id="song" autoplay>
-<source src="song.mp3" type="audio/mpeg">
-</audio>
+<img id="photo" src="foto.jpg">
 
 <div id="message">
 Auguri Amore, ti sei DECISAMENTE meritato il regalo!
@@ -106,14 +141,9 @@ function showQuestion(){
 document.getElementById("question").innerText = questions[current]
 }
 
-function wrong(){
-document.getElementById("retry").innerText="ritenta, fai la scelta giusta ;)"
-}
-
 function next(){
 
 document.getElementById("retry").innerText=""
-
 current++
 
 if(current < questions.length){
@@ -128,12 +158,48 @@ document.getElementById("buttons").style.display="none"
 document.getElementById("final").style.display="block"
 
 setTimeout(()=>{
+document.getElementById("photo").classList.add("show")
+},500)
+
+setTimeout(()=>{
 document.getElementById("message").style.display="block"
 },3000)
 
+startHearts()
+
 }
 
 }
+
+function startHearts(){
+
+for(let i=0;i<25;i++){
+
+let heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="💗"
+
+heart.style.left=Math.random()*100+"vw"
+heart.style.animationDuration=(4+Math.random()*4)+"s"
+
+document.body.appendChild(heart)
+
+}
+
+}
+
+const falseBtn = document.getElementById("falseBtn")
+
+falseBtn.addEventListener("mouseover",()=>{
+
+let x = Math.random()*300 - 150
+let y = Math.random()*200 - 100
+
+falseBtn.style.transform = `translate(${x}px,${y}px)`
+
+document.getElementById("retry").innerText="ritenta, fai la scelta giusta ;)"
+
+})
 
 showQuestion()
 
